@@ -1,0 +1,13 @@
+:root{
+  --night:#08141d;      /* түнгі дала */
+  --deep:#0e2230;       /* терең көк */
+  --sky:#2fd6c4;        /* көк-көгілдір: AR жарығы */
+  --gold:#e0a93b;       /* алтын: Алтын адам */
+  --parch:#e8d7ae;      /* көне карта */
+  --ink:#2a1d0e;        /* карта сиясы */
+  --text:#eef3f2;
+  --muted:#9db3b6;
+  --serif-display:"Noto Serif Display","PT Serif",Georgia,serif;
+  --serif-body:"PT Serif",Georgia,serif;
+  --r-lg:22px; --r-sm:10px;
+}

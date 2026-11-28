@@ -1,0 +1,13 @@
+id,epic,story,priority,estimate_h,owner,status
+1,Core,Басты экран + 3D голограмма,P0,8,Frontend,done
+2,Core,Карта + уақыт жолағы,P0,10,Frontend,done
+3,AI,Чат + 3 кейіпкер,P0,8,AI/ML,done
+4,AI,Дерекқор 8 -> 30 орын,P0,16,AI/ML+BA,todo
+5,AR,Камера AR режимі,P1,6,Frontend,done
+6,Growth,Квиз,P1,4,Frontend,done
+7,Data,Оқиға трекингі,P1,4,Analyst,done
+8,Design,Mobile нұсқа 390px,P0,8,UX/UI,todo
+9,Content,Үлкен тарихи фотолар (CC лицензия),P0,6,UX/UI+Marketing,todo
+10,AR,WebXR нақты бетке орналастыру,P2,16,Frontend,todo
+11,Platform,ru/en тілдері,P2,12,Backend,todo
+12,Growth,Мұғалім үшін сынып қосу коды,P2,12,Backend,todo

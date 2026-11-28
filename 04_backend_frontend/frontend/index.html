@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MURA AI — Ұлы Даланың тірі тарихы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b class="logo">MURA&nbsp;AI</b>
+  <nav><a href="#map">Карта</a><a href="#guide">Гид</a><a href="#quiz">Квиз</a></nav>
+</header>
+
+<section class="hero">
+  <canvas id="hero3d"></canvas>
+  <div class="hero-text">
+    <h1>Тас үнсіз.<br>Біз оны сөйлетеміз.</h1>
+    <p>Қазақстанның тарихи орындары — AR арқылы жанданған, аңыз айтатын AI гидпен бірге.</p>
+    <div class="cta">
+      <button class="ar" id="openAR">AR режимін қосу</button>
+      <button class="ghost" onclick="document.getElementById('guide').scrollIntoView({behavior:'smooth'})">Гидпен сөйлесу</button>
+    </div>
+  </div>
+</section>
+<div class="orn"></div>
+
+<section id="map" class="map-sec">
+  <h2>Жарық нүктелер картасы</h2>
+  <p class="sub">Уақыт жолағын жылжыт — ғасырлар бойы орындар бірінен соң бірі жанады.</p>
+  <div class="time"><input type="range" id="year" min="-1600" max="1800" step="10" value="1800"><output id="yearOut"></output></div>
+  <div class="map-wrap">
+    <canvas id="mapc" width="1000" height="540"></canvas>
+    <aside id="info" class="info"><p class="hint">Картадағы жарық нүктені бас.</p></aside>
+  </div>
+</section>
+<div class="orn"></div>
+
+<section id="guide" class="guide">
+  <h2>Кейіпкерді таңда</h2>
+  <div class="personas" id="personas"></div>
+  <div class="chat">
+    <div class="orb" id="orb"><i></i><i></i><i></i></div>
+    <div class="log" id="log"></div>
+    <div class="ask">
+      <input id="msg" placeholder="Мысалы: Алтын адам туралы аңыз айтшы" autocomplete="off">
+      <button id="send" class="ar">Сұрау</button>
+      <label class="voice"><input type="checkbox" id="voice"> дауыспен</label>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+<div class="orn"></div>
+
+<section id="quiz" class="quiz"><h2>Тарих сынағы</h2><div id="quizBox"></div></section>
+<footer>Мәтіндер оқу мақсатында жинақталған. Жариялар алдында тарихшымен тексеріңіз. Координаттар шамамен берілген.</footer>
+
+<div id="arModal" class="modal" hidden>
+  <video id="cam" playsinline muted></video>
+  <canvas id="ar3d"></canvas>
+  <div class="ar-bar"><span id="arMsg">Камераны ашып жатыр…</span><button class="ghost" id="closeAR">Жабу</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
