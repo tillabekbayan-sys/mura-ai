@@ -139,6 +139,39 @@ async function ask(q,pid){
 $("send").onclick=()=>ask($("msg").value);
 $("msg").onkeydown=e=>{if(e.key==="Enter")ask($("msg").value)};
 renderPersonas();say("g",PERSONAS[persona].hello);
+$("mic").onclick = () => {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    say("g", "Бұл браузер дауыспен сұрақ қоюды қолдамайды.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "kk-KZ";
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    $("mic").textContent = "Тыңдап тұрмын...";
+  };
+
+  recognition.onresult = event => {
+    const question = event.results[0][0].transcript;
+    $("msg").value = question;
+    ask(question);
+  };
+
+  recognition.onerror = () => {
+    say("g", "Микрофонға рұқсат беріп, қайта көріңіз.");
+  };
+
+  recognition.onend = () => {
+    $("mic").textContent = "🎙";
+  };
+
+  recognition.start();
+};
 
 /* ---------- AR ---------- */
 $("openAR").onclick=async()=>{
