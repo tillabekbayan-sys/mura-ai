@@ -1,33 +1,41 @@
-import json, time, pathlib
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
-ROOT = pathlib.Path(__file__).parent
-PLACES = json.loads((ROOT / "data/places.json").read_text(encoding="utf-8"))
-EVENTS = ROOT / "data/events.jsonl"
-
-app = FastAPI(title="Mura AI API")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
-
-@app.get("/api/places")
-def places(year: int | None = None):
-    return [p for p in PLACES if year is None or p["from"] <= year]
-
-@app.get("/api/places/{pid}")
-def place(pid: str):
-    for p in PLACES:
-        if p["id"] == pid:
-            return p
-    raise HTTPException(404, "Орын табылмады")
-
-@app.post("/api/events")
-async def events(req: Request):
+@app.post("/chat")
+async def chat(req: Request):
     body = await req.json()
-    body["ts"] = int(time.time())
-    with EVENTS.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(body, ensure_ascii=False) + "\n")
-    return {"ok": True}
+    message = str(body.get("message", "")).strip()
+    persona = body.get("persona", "jyrau")
+    pid = body.get("place_id")
 
-app.mount("/", StaticFiles(directory=ROOT.parent / "frontend", html=True), name="web")
+    if not message:
+        raise HTTPException(400, "Сұрақ бос болмауы керек")
 
+    place = next(
+        (p for p in PLACES if p["id"] == pid),
+        None
+    )
+
+    if place is None:
+        q = message.lower()
+        place = next(
+            (p for p in PLACES
+             if any(k.lower() in q for k in p.get("keys", []))),
+            None
+        )
+
+    if any(x in message.lower() for x in ["сәлем", "салем", "привет"]):
+        answer = "Сәлем! Мен Mura AI тарихи гидімін. Қандай тарихи орын туралы білгің келеді?"
+    elif place:
+        if any(x in message.lower() for x in ["аңыз", "легенд"]):
+            answer = f"{place['name']}. {place.get('legend', place['desc'])}"
+        else:
+            answer = (
+                f"{place['name']}. {place['era']}. "
+                f"{place['desc']}"
+            )
+    else:
+        answer = (
+            "Мен Қазақстанның тарихи орындары туралы ақпарат бере аламын. "
+            "Алтын адам, Отырар немесе Қожа Ахмет Ясауи кесенесі туралы сұрап көр."
+        )
+
+    return {"answer": answer}
