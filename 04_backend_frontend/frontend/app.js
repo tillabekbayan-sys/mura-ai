@@ -5,7 +5,10 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 const LOCAL = ["localhost","127.0.0.1"].includes(location.hostname);
-const AI_URL = window.AI_URL || (LOCAL ? "http://localhost:8001/chat" : null);
+
+const AI_URL = window.AI_URL || (
+  LOCAL ? "http://localhost:8001/chat" : "/chat"
+);
 
 const PERSONAS = {
   jyrau:{name:"Жырау Ата", hex:0xe0a93b, color:"#e0a93b", about:"Дана жырау, домбыра қолында", rate:.85, pitch:.8,
@@ -331,22 +334,7 @@ function quiz(){
   const [q,o,a] = QS[qi], order = o.map((t,i)=>[t,i]).sort(()=>Math.random()-.5);
   box.innerHTML = `<p class="q">${qi+1}/${QS.length}. ${q}</p><div class="opts">${order.map(([t,i])=>`<button data-i="${i}">${t}</button>`).join("")}</div>`;
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const ok = +b.dataset.i === a; b.classList.add(ok?"ok":"no"); if(ok) score++; qi++; setTimeout(quiz,700); });
-}$("mic").onclick = () => {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    say("g", "Бұл браузер дауыспен сұрақ қоюды қолдамайды.");
-    return;
-  }
-
-  const recognition = new SpeechRecognition();
-  recognition.lang = "kk-KZ";
-  recognition.interimResults = false;
-
-  recognition.onstart = () => {
-    $("mic").textContent = "Тыңдап тұрмын...";
-  };
+}
 
   recognition.onresult = event => {
     const question = event.results[0][0].transcript;
