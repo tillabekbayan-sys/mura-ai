@@ -2,40 +2,41 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08141d">
+<meta name="mobile-web-app-capable" content="yes">
 <title>MURA AI — Ұлы Даланың тірі тарихы</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <b class="logo">MURA&nbsp;AI</b>
-  <nav><a href="#map">Карта</a><a href="#guide">Гид</a><a href="#quiz">Квиз</a></nav>
-</header>
+<header class="top"><b class="logo">MURA&nbsp;AI</b><button class="vt" id="vt" aria-label="Дауыс">Дауыс: қосулы</button></header>
 
-<section class="hero">
+<section class="hero" id="top">
   <canvas id="hero3d"></canvas>
   <div class="hero-text">
     <h1>Тас үнсіз.<br>Біз оны сөйлетеміз.</h1>
-    <p>Қазақстанның тарихи орындары — AR арқылы жанданған, аңыз айтатын AI гидпен бірге.</p>
+    <p>Ескерткішті сканерле — кейіпкер алдыңа шығып, аңызды өз даусымен айтады.</p>
     <div class="cta">
-      <button class="ar" id="openAR">AR режимін қосу</button>
-      <button class="ghost" onclick="document.getElementById('guide').scrollIntoView({behavior:'smooth'})">Гидпен сөйлесу</button>
+      <button class="ar" id="openScan">Сканерлеу</button>
+      <button class="ghost" id="talkNow">Гидпен сөйлесу</button>
     </div>
   </div>
 </section>
 <div class="orn"></div>
 
+<section class="daily"><div class="dcard">
+  <h2>Бүгінгі аңыз</h2><p id="dTxt"></p>
+  <div class="row"><button class="ar" id="dPlay">Тыңдау</button><button class="ghost" id="dShare">Бөлісу</button></div>
+</div></section>
+
 <section id="map" class="map-sec">
   <h2>Жарық нүктелер картасы</h2>
-  <p class="sub">Уақыт жолағын жылжыт — ғасырлар бойы орындар бірінен соң бірі жанады.</p>
-  <div class="time"><input type="range" id="year" min="-1600" max="1800" step="10" value="1800"><output id="yearOut"></output></div>
-  <div class="map-wrap">
-    <canvas id="mapc" width="1000" height="540"></canvas>
-    <aside id="info" class="info"><p class="hint">Картадағы жарық нүктені бас.</p></aside>
-  </div>
+  <p class="sub">Уақыт жолағын жылжыт — ғасырлар бойы орындар жанады.</p>
+  <div class="time"><input type="range" id="year" min="-1600" max="1800" step="10" value="1800" aria-label="Жыл"><output id="yearOut"></output></div>
+  <div class="map-wrap"><canvas id="mapc" width="1000" height="540"></canvas><aside id="info" class="info"><p>Картадағы жарық нүктені бас.</p></aside></div>
 </section>
 <div class="orn"></div>
 
@@ -44,28 +45,44 @@
   <div class="personas" id="personas"></div>
   <div class="chat">
     <div class="orb" id="orb"><i></i><i></i><i></i></div>
+    <button class="mic" id="mic" aria-label="Микрофон">Басып сұра</button>
+    <p class="vinfo" id="vinfo"></p>
     <div class="log" id="log"></div>
-    <div class="ask">
-      <input id="msg" placeholder="Мысалы: Алтын адам туралы аңыз айтшы" autocomplete="off">
-      <button id="send" class="ar">Сұрау</button>
-      <button id="mic" class="ghost" aria-label="Микрофон">🎙</button>
-      <label class="voice"><input type="checkbox" id="voice"> дауыспен</label>
-    </div>
+    <div class="ask"><input id="msg" placeholder="Немесе жазып сұра…" autocomplete="off"><button id="send" class="ar">Сұрау</button></div>
     <div class="chips" id="chips"></div>
   </div>
 </section>
 <div class="orn"></div>
 
+<section id="passport" class="passport">
+  <h2>Даланың төлқұжаты <span id="ppN"></span></h2>
+  <p class="sub">Әр ескерткішті сканерлесең — мөр аласың. Барлығын жинасаң, "Даланың сақшысы" атанасың.</p>
+  <div class="stamps" id="pp"></div>
+</section>
+<div class="orn"></div>
 <section id="quiz" class="quiz"><h2>Тарих сынағы</h2><div id="quizBox"></div></section>
-<footer>Мәтіндер оқу мақсатында жинақталған. Жариялар алдында тарихшымен тексеріңіз. Координаттар шамамен берілген.</footer>
+<footer>Мәтіндер оқу мақсатында жинақталған, жариялар алдында тарихшымен тексеріңіз. Координаттар шамамен берілген.</footer>
 
-<div id="arModal" class="modal" hidden>
-  <video id="cam" playsinline muted></video>
-  <canvas id="ar3d"></canvas>
-  <div class="ar-bar"><span id="arMsg">Камераны ашып жатыр…</span><button class="ghost" id="closeAR">Жабу</button></div>
+<nav class="tabs">
+  <a href="#top">Басты</a><a href="#map">Карта</a>
+  <button id="tabScan" class="scanfab" aria-label="Сканерлеу">Скан</button>
+  <a href="#guide">Гид</a><a href="#passport">Мөр</a>
+</nav>
+
+<div id="scan" class="scan" hidden>
+  <video id="cam" playsinline muted></video><canvas id="scan3d"></canvas>
+  <div class="hud" id="hud"><div class="reticle"><span class="line"></span></div></div>
+  <div class="sTop"><span id="sStatus"></span><button class="ghost" id="sClose">Жабу</button></div>
+  <div class="sBottom">
+    <div class="sCard" id="sCard" hidden></div><p class="sAns" id="sAns"></p>
+    <div class="sBtns" id="sBtns" hidden>
+      <button class="ghost" id="sSwap">Кейіпкер</button><button class="ar" id="sAsk">Сұрақ</button><button class="ghost" id="sReplay">Қайта</button>
+    </div>
+    <button class="shutter" id="doScan" aria-label="Сканерлеу"></button>
+    <div class="chips sChips" id="sChips"></div>
+  </div>
 </div>
-
+<div id="toast" class="toast" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<script src="places.js"></script><script src="app.js"></script>
+</body></html>
